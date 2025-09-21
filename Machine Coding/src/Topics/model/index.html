@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      .wrapper {
+        padding: 100px;
+      }
+      .model {
+        display: none;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(250, 235, 215, 0.6);
+      }
+      .model-content {
+        max-width: 500px;
+        background-color: aliceblue;
+        padding: 15px;
+        border-radius: 10px;
+      }
+      .close-btn {
+        padding: 10px 15px;
+        border: 2px solid black;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .open-btn {
+        padding: 10px 15px;
+        border: 2px solid black;
+        border-radius: 8px;
+        margin-top: 15px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <h2>Model</h2>
+      <button class="open-btn">Open Model</button>
+
+      <div role="dialog" aria-modal="true" class="model">
+        <div class="model-content">
+          <button class="close-btn">close</button>
+          <h3>sign up</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Perspiciatis magnam expedita recusandae, quasi asperiores fugiat
+            sequi neque cumque necessitatibus exercitationem. Dolor, vitae
+            deserunt. Eveniet ullam aspernatur vitae quis quae nobis.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const model = document.querySelector(".model");
+      const open_btn = document.querySelector(".open-btn");
+      const close_btn = document.querySelector(".close-btn");
+      // open modle
+      open_btn.addEventListener("click", () => {
+        model.style.display = "flex";
+      });
+      //close model
+      close_btn.addEventListener("click", () => {
+        model.style.display = "none";
+      });
+      model.querySelector(".wrapper").addEventListener("click", (e) => {
+        if (e.target == model) {
+          model.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+  </head>
+  <body>
+    <center>
+      <h2>Todo List</h2>
+      <form id="form" action="">
+        <input id="input" type="text" />
+        <button>Add Task</button>
+      </form>
+      <ul id="list"></ul>
+    </center>
+    <script>
+      var db = new Dexie("todoDB");
+
+      db.version(1).stores({
+        todos: "++id,task",
+      });
+      const form = document.getElementById("form");
+      const inputvalue = document.getElementById("input");
+      const list = document.getElementById("list");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        addTodo();
+      });
+      function addTodo() {
+        db.todos.add({ todos: inputvalue.value }).then(displayTodos);
+        inputvalue.value = "";
+      }
+      function displayTodos() {
+        db.todos.toArray().then((todo) => {
+          while (list.firstChild) {
+            list.removeChild(list.firstChild);
+          }
+        });
+        db.todos.toArray().then((items) => {
+          items.forEach((it) => {
+            const el = document.createElement("li");
+            el.innerHTML = `${it.todos}   ${it.id}`;
+            list.appendChild(el);
+          });
+        });
+      }
+      displayTodos();
+    </script>
+  </body>
+</html>

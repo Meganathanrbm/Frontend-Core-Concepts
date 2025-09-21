@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timmer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .container {
+        margin: 100px;
+        max-width: 500px;
+      }
+      .heading-wp,
+      .timer-wp,
+      .button-wp {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin: 10px;
+      }
+      .timer {
+        outline: none;
+        border: none;
+        font-size: 50px;
+        width: 90px;
+        height: 50px;
+        text-align: center;
+      }
+      .button-wp {
+        margin-top: 20px;
+      }
+      .btn {
+        padding: 10px 25px;
+        width: 100%;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Countdown timer</h2>
+      <div class="heading-wp">
+        <h3 class="heading hours">Hours</h3>
+        <h3 class="heading minues">Minutes</h3>
+        <h3 class="heading seconds">Seconds</h3>
+      </div>
+      <div class="timer-wp">
+        <input
+          type="number"
+          placeholder="00"
+          maxlength="2"
+          oninput="this.value =this.value.slice(0,this.maxLength)"
+          class="timer hour"
+          max="60"
+        />
+        <input
+          type="number"
+          placeholder="00"
+          maxlength="2"
+          oninput="this.value =this.value.slice(0,this.maxLength)"
+          class="timer minute"
+        />
+        <input
+          placeholder="00"
+          maxlength="2"
+          oninput="this.value =this.value.slice(0,this.maxLength)"
+          type="number"
+          class="timer second"
+        />
+      </div>
+      <div class="button-wp">
+        <button class="btn start">Start</button>
+        <button class="btn stop">Stop</button>
+        <button class="btn reset">Reset</button>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
